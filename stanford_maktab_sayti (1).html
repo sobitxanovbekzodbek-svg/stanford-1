@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stanford Xususiy Maktabi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.js"></script>
+<style>
+  :root{
+    --ink:#132A4C; --ink-2:#1E3A63; --ink-deep:#0A1830;
+    --gold:#C9A227; --gold-light:#E7C767;
+    --paper:#F5F4EF; --paper-2:#FFFFFF;
+    --text:#1B1F2A; --text-soft:#5B6472;
+    --line:#E3E0D5;
+    --green:#2E7D4F; --green-bg:#E7F3EC;
+    --red:#B3402A; --red-bg:#FBEAE5;
+    --amber:#B8790A; --amber-bg:#FBF0DD;
+    --radius:16px; --shadow:0 12px 34px rgba(10,24,48,.14);
+    --serif:'Fraunces', serif; --sans:'Inter', sans-serif; --mono:'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:var(--sans);color:var(--text);background:var(--paper);line-height:1.5;}
+  h1,h2,h3,h4{font-family:var(--serif);margin:0 0 .4em;font-weight:600;color:var(--ink-deep);}
+  p{margin:0 0 1em;color:var(--text-soft);}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:var(--sans);cursor:pointer;}
+  img,svg{display:block;max-width:100%;}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px;}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+
+  /* ===== NAV ===== */
+  header.site-nav{position:sticky;top:0;z-index:100;background:rgba(245,244,239,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:1180px;margin:0 auto;}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:1.15rem;color:var(--ink-deep);}
+  .brand-seal{width:34px;height:34px;flex:0 0 auto;}
+  .nav-links{display:flex;gap:2px;list-style:none;margin:0;padding:0;flex-wrap:wrap;}
+  .nav-links a{display:block;padding:8px 12px;font-size:.86rem;font-weight:600;color:var(--ink-2);border-radius:8px;letter-spacing:.01em;}
+  .nav-links a:hover,.nav-links a.active{background:var(--ink);color:#fff;}
+  .nav-right{display:flex;align-items:center;gap:10px;}
+  .lang-switch{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;}
+  .lang-switch button{border:none;background:var(--paper-2);padding:6px 9px;font-size:.75rem;font-weight:700;color:var(--text-soft);}
+  .lang-switch button.active{background:var(--ink);color:#fff;}
+  .hamburger{display:none;border:1px solid var(--line);background:var(--paper-2);border-radius:8px;padding:8px 10px;font-size:1.1rem;}
+  @media(max-width:980px){
+    .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper-2);flex-direction:column;padding:10px;border-bottom:1px solid var(--line);box-shadow:var(--shadow);}
+    .nav-links.open{display:flex;}
+    .hamburger{display:block;}
+  }
+
+  /* ===== HERO ===== */
+  .hero{position:relative;overflow:hidden;background:radial-gradient(120% 140% at 85% -10%, var(--ink-2), var(--ink-deep) 60%);color:#fff;padding:88px 0 70px;}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;}}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light);border:1px solid rgba(231,199,103,.4);padding:6px 12px;border-radius:100px;margin-bottom:22px;}
+  .hero h1{color:#fff;font-size:clamp(2.1rem,4.6vw,3.6rem);line-height:1.06;margin-bottom:.45em;}
+  .hero h1 em{font-style:italic;color:var(--gold-light);}
+  .hero p.lead{color:#C9D2E3;font-size:1.08rem;max-width:46ch;}
+  .hero-actions{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap;}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:9px;font-weight:700;font-size:.92rem;border:1px solid transparent;transition:transform .15s ease;}
+  .btn:hover{transform:translateY(-2px);}
+  .btn-gold{background:var(--gold);color:var(--ink-deep);}
+  .btn-outline{border-color:rgba(255,255,255,.35);color:#fff;}
+  .btn-ink{background:var(--ink);color:#fff;}
+  .btn-ink:hover{background:var(--ink-2);}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border-top:1px solid rgba(255,255,255,.16);padding-top:22px;max-width:520px;}
+  .hero-stats div{padding-right:12px;}
+  .hero-stats b{display:block;font-family:var(--serif);font-size:1.6rem;color:var(--gold-light);}
+  .hero-stats span{font-size:.74rem;color:#AAB6CB;text-transform:uppercase;letter-spacing:.05em;}
+  .hero-seal-wrap{display:flex;justify-content:center;align-items:center;position:relative;}
+  .hero-seal-wrap svg{width:min(320px,80%);animation:spin 40s linear infinite;}
+  @media(prefers-reduced-motion:reduce){.hero-seal-wrap svg{animation:none;}}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  /* ===== SECTIONS generic ===== */
+  section.block{padding:74px 0;}
+  section.block.alt{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .section-head{max-width:640px;margin:0 auto 42px;text-align:center;}
+  .section-head .kicker{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;}
+  .section-head h2{font-size:clamp(1.6rem,3vw,2.3rem);margin-top:.3em;}
+
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+  @media(max-width:860px){.grid-3{grid-template-columns:1fr 1fr;}.grid-2{grid-template-columns:1fr;}}
+  @media(max-width:600px){.grid-3{grid-template-columns:1fr;}}
+
+  .card{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:box-shadow .2s ease, transform .2s ease;}
+  .card:hover{box-shadow:var(--shadow);transform:translateY(-3px);}
+  .icon-badge{width:44px;height:44px;border-radius:10px;background:var(--ink);color:var(--gold-light);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:14px;}
+
+  /* about */
+  .about-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;align-items:center;}
+  @media(max-width:900px){.about-wrap{grid-template-columns:1fr;}}
+  .value-row{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line);}
+  .value-row:last-child{border-bottom:1px solid var(--line);}
+  .value-num{font-family:var(--mono);color:var(--gold);font-weight:700;}
+
+  /* course cards */
+  .course-card .meta{display:flex;gap:10px;font-family:var(--mono);font-size:.72rem;color:var(--text-soft);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em;}
+  .tag{background:var(--paper);border:1px solid var(--line);border-radius:100px;padding:3px 9px;}
+
+  /* admissions form */
+  .form-card{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:36px;box-shadow:var(--shadow);}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:640px){.form-row{grid-template-columns:1fr;}}
+  label{display:block;font-size:.82rem;font-weight:700;color:var(--ink-2);margin:14px 0 6px;}
+  input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:9px;font-family:var(--sans);font-size:.94rem;background:var(--paper);color:var(--text);}
+  input:focus,select:focus,textarea:focus{border-color:var(--gold);}
+  textarea{resize:vertical;min-height:90px;}
+  .success-box{background:var(--green-bg);border:1px solid #bfe0cc;color:var(--green);padding:18px 20px;border-radius:12px;margin-top:18px;font-weight:600;}
+
+  /* certificate verify */
+  .verify-wrap{max-width:640px;margin:0 auto;}
+  .verify-input-row{display:flex;gap:10px;}
+  @media(max-width:520px){.verify-input-row{flex-direction:column;}}
+  .result-card{margin-top:26px;border-radius:var(--radius);padding:28px;border:1px solid var(--line);}
+  .result-card.valid{background:var(--green-bg);border-color:#bfe0cc;}
+  .result-card.invalid{background:var(--red-bg);border-color:#efc4b6;}
+  .result-card.revoked{background:var(--amber-bg);border-color:#f0d9a8;}
+  .result-badge{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;padding:6px 12px;border-radius:100px;margin-bottom:14px;}
+  .result-badge.valid{background:var(--green);color:#fff;}
+  .result-badge.invalid{background:var(--red);color:#fff;}
+  .result-badge.revoked{background:var(--amber);color:#fff;}
+  .cert-detail-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.92rem;}
+  .cert-detail-row b{font-family:var(--mono);}
+  .scan-box{border:2px dashed var(--line);border-radius:var(--radius);padding:20px;text-align:center;margin-top:18px;}
+  #video-preview{width:100%;max-width:320px;border-radius:12px;margin:12px auto;display:none;}
+
+  /* admin */
+  .admin-login{max-width:400px;margin:0 auto;}
+  .admin-table{width:100%;border-collapse:collapse;font-size:.86rem;}
+  .admin-table th,.admin-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;}
+  .admin-table th{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;color:var(--text-soft);letter-spacing:.05em;}
+  .status-pill{padding:3px 10px;border-radius:100px;font-size:.72rem;font-weight:700;}
+  .status-pill.active{background:var(--green-bg);color:var(--green);}
+  .status-pill.revoked{background:var(--red-bg);color:var(--red);}
+  .cert-issue-panel{display:grid;grid-template-columns:1fr .8fr;gap:30px;}
+  @media(max-width:860px){.cert-issue-panel{grid-template-columns:1fr;}}
+  .qr-preview{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:center;}
+  .admin-tabs{display:flex;gap:8px;margin-bottom:26px;border-bottom:1px solid var(--line);}
+  .admin-tabs button{background:none;border:none;padding:10px 16px;font-weight:700;color:var(--text-soft);border-bottom:2px solid transparent;}
+  .admin-tabs button.active{color:var(--ink);border-color:var(--gold);}
+  .small-btn{padding:6px 12px;font-size:.78rem;border-radius:7px;border:1px solid var(--line);background:var(--paper-2);font-weight:700;}
+  .small-btn.danger{color:var(--red);border-color:#efc4b6;}
+  .demo-note{background:var(--amber-bg);border:1px solid #f0d9a8;color:var(--amber);padding:10px 14px;border-radius:9px;font-size:.82rem;margin-bottom:18px;}
+
+  /* news / gallery */
+  .news-card .date{font-family:var(--mono);font-size:.72rem;color:var(--gold);text-transform:uppercase;}
+  .gallery-item{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--paper-2);}
+  .gallery-item .thumb{aspect-ratio:4/3;}
+  .gallery-item .cap{padding:14px 16px;font-size:.86rem;font-weight:600;color:var(--ink-2);}
+
+  /* faq */
+  .faq-item{border-bottom:1px solid var(--line);padding:16px 0;}
+  .faq-q{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--ink-2);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease;}
+  .faq-item.open .faq-a{max-height:300px;padding-top:10px;}
+  .faq-plus{font-size:1.3rem;color:var(--gold);}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;}
+  @media(max-width:860px){.contact-grid{grid-template-columns:1fr;}}
+  .contact-row{display:flex;gap:14px;margin-bottom:18px;}
+  .contact-row .icon-badge{margin:0;flex:0 0 auto;}
+
+  footer{background:var(--ink-deep);color:#B9C3D6;padding:50px 0 24px;margin-top:0;}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;}
+  @media(max-width:800px){.footer-grid{grid-template-columns:1fr 1fr;}}
+  footer h4{color:#fff;font-family:var(--sans);font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px;}
+  footer a{display:block;font-size:.86rem;padding:4px 0;color:#B9C3D6;}
+  footer a:hover{color:var(--gold-light);}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:34px;padding-top:20px;font-size:.78rem;color:#7E8AA3;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+
+  .page{display:none;}
+  .page.active{display:block;}
+  .hidden{display:none !important;}
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="#home" class="brand" data-nav="home">
+      <svg class="brand-seal" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#C9A227" stroke-width="4"/><circle cx="50" cy="50" r="34" fill="none" stroke="#C9A227" stroke-width="2"/><text x="50" y="57" text-anchor="middle" font-family="Fraunces,serif" font-size="30" fill="#132A4C" font-weight="700">S</text></svg>
+      <span>Stanford<br><small style="font-family:var(--sans);font-weight:500;font-size:.6rem;letter-spacing:.08em;color:var(--text-soft);">XUSUSIY MAKTABI</small></span>
+    </a>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Menu">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" data-nav="home">·</a></li>
+      <li><a href="#about" data-nav="about">·</a></li>
+      <li><a href="#courses" data-nav="courses">·</a></li>
+      <li><a href="#admissions" data-nav="admissions">·</a></li>
+      <li><a href="#verify" data-nav="verify">·</a></li>
+      <li><a href="#news" data-nav="news">·</a></li>
+      <li><a href="#gallery" data-nav="gallery">·</a></li>
+      <li><a href="#faq" data-nav="faq">·</a></li>
+      <li><a href="#contact" data-nav="contact">·</a></li>
+      <li><a href="#admin" data-nav="admin">·</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang-switch" id="langSwitch">
+        <button data-lang="uz" class="active">UZ</button>
+        <button data-lang="en">EN</button>
+        <button data-lang="ru">RU</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4 style="font-family:var(--serif);font-size:1.1rem;">Stanford <span style="color:var(--gold-light);">Xususiy Maktabi</span></h4>
+        <p id="footerAbout" style="max-width:34ch;font-size:.86rem;"></p>
+      </div>
+      <div>
+        <h4 id="footerNavTitle"></h4>
+        <a href="#courses" data-nav="courses"></a>
+        <a href="#admissions" data-nav="admissions"></a>
+        <a href="#verify" data-nav="verify"></a>
+        <a href="#faq" data-nav="faq"></a>
+      </div>
+      <div>
+        <h4 id="footerLangTitle"></h4>
+        <a href="#" data-lang="uz">O‘zbekcha</a>
+        <a href="#" data-lang="en">English</a>
+        <a href="#" data-lang="ru">Русский</a>
+      </div>
+      <div>
+        <h4 id="footerContactTitle"></h4>
+        <a href="tel:+998712001010">+998 71 200 10 10</a>
+        <a href="mailto:info@stanford.uz">info@stanford.uz</a>
+        <a href="#" id="footerAddr">Toshkent, Yunusobod</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Stanford Xususiy Maktabi. stanford.uz</span>
+      <span id="footerTagline"></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============ I18N ============ */
+let LANG = 'uz';
+const T = {
+  nav:{home:{uz:'Bosh sahifa',en:'Home',ru:'Главная'},about:{uz:'Maktab haqida',en:'About',ru:'О школе'},courses:{uz:'Kurslar',en:'Courses',ru:'Курсы'},admissions:{uz:'Qabul',en:'Admissions',ru:'Приём'},verify:{uz:'Sertifikat tekshirish',en:'Verify certificate',ru:'Проверка сертификата'},news:{uz:'Yangiliklar',en:'News',ru:'Новости'},gallery:{uz:'Galereya',en:'Gallery',ru:'Галерея'},faq:{uz:'Savol-javob',en:'FAQ',ru:'Вопросы'},contact:{uz:'Aloqa',en:'Contact',ru:'Контакты'},admin:{uz:'Admin panel',en:'Admin panel',ru:'Админ-панель'}},
+
+  hero:{
+    eyebrow:{uz:'Toshkent · Xususiy maktab · 2010 yildan buyon',en:'Tashkent · Private school · Since 2010',ru:'Ташкент · Частная школа · С 2010 года'},
+    title1:{uz:'Bilim — bu ',en:'Knowledge is a ',ru:'Знание — это '},
+    title2:{uz:'haqiqiy sertifikat',en:'certificate you can trust',ru:'сертификат, которому можно доверять'},
+    lead:{uz:'Stanford Xususiy Maktabida har bir diplom va sertifikat QR-kod orqali soniyalar ichida tasdiqlanadi. Zamonaviy ta’lim, shaffof natijalar.',en:'At Stanford Private School, every diploma and certificate can be verified instantly via QR code. Modern education, transparent results.',ru:'В частной школе Stanford каждый диплом и сертификат можно мгновенно проверить по QR-коду. Современное образование, прозрачные результаты.'},
+    cta1:{uz:'Sertifikatni tekshirish',en:'Verify a certificate',ru:'Проверить сертификат'},
+    cta2:{uz:'Qabulga ariza berish',en:'Apply for admission',ru:'Подать заявку'},
+    stat1n:{uz:'2010',en:'2010',ru:'2010'},stat1l:{uz:'Tashkil topgan yil',en:'Founded',ru:'Год основания'},
+    stat2n:{uz:'1200+',en:'1200+',ru:'1200+'},stat2l:{uz:'Bitiruvchilar',en:'Graduates',ru:'Выпускников'},
+    stat3n:{uz:'100%',en:'100%',ru:'100%'},stat3l:{uz:'Raqamli sertifikat',en:'Digital certificates',ru:'Цифровые сертификаты'}
+  },
+
+  about:{
+    kicker:{uz:'Bizning haqimizda',en:'About us',ru:'О нас'},
+    title:{uz:'Zamonaviy dasturlar, klassik intizom',en:'Modern programs, classic discipline',ru:'Современные программы, классическая дисциплина'},
+    body:{uz:'2010-yildan buyon Stanford Xususiy Maktabi Toshkentdagi eng ishonchli ta’lim maskanlaridan biri hisoblanadi. Biz o‘quvchilarga zamonaviy fanlar, IT ta’lim va xalqaro standartlarga mos dasturlarni taqdim etamiz. Har bir kurs yakunida beriladigan sertifikat raqamli ro‘yxatga olinadi va QR-kod orqali istalgan vaqtda tekshirilishi mumkin.',en:'Since 2010, Stanford Private School has been one of the most trusted educational institutions in Tashkent. We offer modern subjects, IT education and internationally aligned programs. Every certificate issued at the end of a course is digitally registered and can be verified anytime via QR code.',ru:'С 2010 года частная школа Stanford является одним из самых надёжных учебных заведений Ташкента. Мы предлагаем современные предметы, IT-образование и программы, соответствующие международным стандартам. Каждый сертификат по окончании курса регистрируется в цифровом виде и может быть проверен в любое время по QR-коду.'},
+    v1t:{uz:'Xalqaro dastur',en:'International curriculum',ru:'Международная программа'},v1d:{uz:'Milliy va xalqaro standartlar uyg‘unlashgan o‘quv rejasi',en:'Curriculum blending national and international standards',ru:'Учебный план, сочетающий национальные и международные стандарты'},
+    v2t:{uz:'Malakali ustozlar',en:'Qualified teachers',ru:'Квалифицированные учителя'},v2d:{uz:'90%dan ortiq o‘qituvchilar xalqaro sertifikatlarga ega',en:'Over 90% of teachers hold international certification',ru:'Более 90% учителей имеют международные сертификаты'},
+    v3t:{uz:'Raqamli infratuzilma',en:'Digital infrastructure',ru:'Цифровая инфраструктура'},v3d:{uz:'Elektron kundalik, onlayn qabul va QR-sertifikat tizimi',en:'Electronic diary, online admissions and QR-certificate system',ru:'Электронный дневник, онлайн-приём и система QR-сертификатов'}
+  },
+
+  courses:{
+    kicker:{uz:'Ta’lim dasturlari',en:'Programs',ru:'Программы'},
+    title:{uz:'Kurslar va yo‘nalishlar',en:'Courses & programs',ru:'Курсы и направления'},
+    desc:{uz:'Har bir kursni tugatgan o‘quvchi shaxsiy QR-kodli elektron sertifikat oladi.',en:'Every student who completes a course receives a personal QR-coded digital certificate.',ru:'Каждый ученик, окончивший курс, получает личный цифровой сертификат с QR-кодом.'},
+    duration:{uz:'davomiylik',en:'duration',ru:'длительность'},level:{uz:'daraja',en:'level',ru:'уровень'}
+  },
+
+  admissions:{
+    kicker:{uz:'Qabul',en:'Admissions',ru:'Приём'},
+    title:{uz:'2026–2027 o‘quv yiliga ariza',en:'Apply for 2026–2027 academic year',ru:'Заявка на 2026–2027 учебный год'},
+    desc:{uz:'Formani to‘ldiring — qabul bo‘limi 24 soat ichida siz bilan bog‘lanadi.',en:'Fill out the form — our admissions office will contact you within 24 hours.',ru:'Заполните форму — приёмная комиссия свяжется с вами в течение 24 часов.'},
+    name:{uz:'O‘quvchining to‘liq ismi',en:'Student full name',ru:'Полное имя ученика'},
+    parent:{uz:'Ota-ona / vasiy ismi',en:'Parent / guardian name',ru:'Имя родителя / опекуна'},
+    phone:{uz:'Telefon raqami',en:'Phone number',ru:'Номер телефона'},
+    grade:{uz:'Sinf / dastur',en:'Grade / program',ru:'Класс / программа'},
+    message:{uz:'Qo‘shimcha izoh (ixtiyoriy)',en:'Additional message (optional)',ru:'Дополнительно (необязательно)'},
+    submit:{uz:'Arizani yuborish',en:'Submit application',ru:'Отправить заявку'},
+    success:{uz:'Arizangiz qabul qilindi! Murojaat raqamingiz: ',en:'Your application has been received! Reference number: ',ru:'Ваша заявка принята! Номер обращения: '}
+  },
+
+  verify:{
+    kicker:{uz:'Haqiqiylikni tasdiqlash',en:'Authenticity check',ru:'Проверка подлинности'},
+    title:{uz:'Sertifikatni QR-kod orqali tekshirish',en:'Verify a certificate via QR code',ru:'Проверка сертификата по QR-коду'},
+    desc:{uz:'Sertifikat ID raqamini kiriting yoki kamerangiz bilan QR-kodni skanerlang.',en:'Enter the certificate ID, or scan the QR code with your camera.',ru:'Введите ID сертификата или отсканируйте QR-код камерой.'},
+    placeholder:{uz:'Sertifikat ID (masalan: STF-2026-00123)',en:'Certificate ID (e.g. STF-2026-00123)',ru:'ID сертификата (напр. STF-2026-00123)'},
+    btn:{uz:'Tekshirish',en:'Verify',ru:'Проверить'},
+    scanBtn:{uz:'📷 Kamera orqali skanerlash',en:'📷 Scan with camera',ru:'📷 Сканировать камерой'},
+    scanStop:{uz:'Skanerlashni to‘xtatish',en:'Stop scanning',ru:'Остановить сканирование'},
+    scanning:{uz:'QR-kodni kameraga ko‘rsating…',en:'Point your camera at the QR code…',ru:'Наведите камеру на QR-код…'},
+    validTitle:{uz:'✅ Sertifikat haqiqiy',en:'✅ Certificate is valid',ru:'✅ Сертификат подлинный'},
+    invalidTitle:{uz:'❌ Sertifikat topilmadi',en:'❌ Certificate not found',ru:'❌ Сертификат не найден'},
+    revokedTitle:{uz:'⚠️ Sertifikat bekor qilingan',en:'⚠️ Certificate revoked',ru:'⚠️ Сертификат аннулирован'},
+    fName:{uz:'O‘quvchi',en:'Student',ru:'Ученик'},fCourse:{uz:'Kurs',en:'Course',ru:'Курс'},fDate:{uz:'Berilgan sana',en:'Issue date',ru:'Дата выдачи'},fId:{uz:'Sertifikat ID',en:'Certificate ID',ru:'ID сертификата'},fGrade:{uz:'Natija',en:'Result',ru:'Результат'},
+    emptyErr:{uz:'Iltimos, sertifikat ID raqamini kiriting.',en:'Please enter a certificate ID.',ru:'Пожалуйста, введите ID сертификата.'}
+  },
+
+  admin:{
+    kicker:{uz:'Boshqaruv',en:'Management',ru:'Управление'},
+    title:{uz:'Admin panel',en:'Admin panel',ru:'Админ-панель'},
+    demoNote:{uz:'Demo rejim: bu prototipda kirish paroli namoyish uchun oddiy qilib qo‘yilgan. Real loyihada server tomonlama autentifikatsiya, roldan foydalanish va shifrlash qo‘llaniladi.',en:'Demo mode: the login here is simplified for demonstration. A production build would use server-side authentication, role-based access and encryption.',ru:'Демо-режим: вход упрощён для демонстрации. В реальном проекте используется серверная аутентификация, роли и шифрование.'},
+    user:{uz:'Login',en:'Username',ru:'Логин'},pass:{uz:'Parol',en:'Password',ru:'Пароль'},loginBtn:{uz:'Kirish',en:'Log in',ru:'Войти'},
+    loginErr:{uz:'Login yoki parol noto‘g‘ri. (demo: admin / stanford2026)',en:'Incorrect username or password. (demo: admin / stanford2026)',ru:'Неверный логин или пароль. (демо: admin / stanford2026)'},
+    logout:{uz:'Chiqish',en:'Log out',ru:'Выйти'},
+    tabIssue:{uz:'Sertifikat berish',en:'Issue certificate',ru:'Выдать сертификат'},
+    tabList:{uz:'Berilgan sertifikatlar',en:'Issued certificates',ru:'Выданные сертификаты'},
+    tabAdmissions:{uz:'Qabul arizalari',en:'Admission requests',ru:'Заявки на приём'},
+    studentName:{uz:'O‘quvchi to‘liq ismi',en:'Student full name',ru:'Полное имя ученика'},
+    course:{uz:'Kurs',en:'Course',ru:'Курс'},
+    issueDate:{uz:'Berilgan sana',en:'Issue date',ru:'Дата выдачи'},
+    grade:{uz:'Natija / baho',en:'Result / grade',ru:'Результат / оценка'},
+    issueBtn:{uz:'Sertifikat yaratish',en:'Generate certificate',ru:'Создать сертификат'},
+    qrHint:{uz:'QR-kod avtomatik yaratiladi va shu sertifikat ID biriktiriladi.',en:'A QR code is generated automatically, linked to this certificate ID.',ru:'QR-код создаётся автоматически и привязывается к этому ID сертификата.'},
+    issuedMsg:{uz:'Sertifikat muvaffaqiyatli yaratildi.',en:'Certificate created successfully.',ru:'Сертификат успешно создан.'},
+    thId:{uz:'ID',en:'ID',ru:'ID'},thName:{uz:'O‘quvchi',en:'Student',ru:'Ученик'},thCourse:{uz:'Kurs',en:'Course',ru:'Курс'},thDate:{uz:'Sana',en:'Date',ru:'Дата'},thStatus:{uz:'Holat',en:'Status',ru:'Статус'},thAction:{uz:'Amal',en:'Action',ru:'Действие'},
+    revoke:{uz:'Bekor qilish',en:'Revoke',ru:'Аннулировать'},restore:{uz:'Tiklash',en:'Restore',ru:'Восстановить'},
+    empty:{uz:'Hozircha yozuvlar yo‘q.',en:'No records yet.',ru:'Записей пока нет.'},
+    aName:{uz:'Ism',en:'Name',ru:'Имя'},aPhone:{uz:'Telefon',en:'Phone',ru:'Телефон'},aGrade:{uz:'Dastur',en:'Program',ru:'Программа'},aMsg:{uz:'Izoh',en:'Message',ru:'Комментарий'},aDate:{uz:'Sana',en:'Date',ru:'Дата'}
+  },
+
+  news:{kicker:{uz:'Yangiliklar',en:'News',ru:'Новости'},title:{uz:'Yangiliklar va tadbirlar',en:'News & events',ru:'Новости и события'}},
+  gallery:{kicker:{uz:'Galereya',en:'Gallery',ru:'Галерея'},title:{uz:'Maktab hayotidan lavhalar',en:'Life at our school',ru:'Жизнь школы'}},
+  faq:{kicker:{uz:'Ko‘p beriladigan savollar',en:'FAQ',ru:'Частые вопросы'},title:{uz:'Savol-javob',en:'Frequently asked questions',ru:'Вопросы и ответы'}},
+  contact:{kicker:{uz:'Aloqa',en:'Contact',ru:'Контакты'},title:{uz:'Biz bilan bog‘laning',en:'Get in touch',ru:'Свяжитесь с нами'},
+    addr:{uz:'Manzil',en:'Address',ru:'Адрес'},phone:{uz:'Telefon',en:'Phone',ru:'Телефон'},mail:{uz:'Elektron pochta',en:'Email',ru:'Эл. почта'},hours:{uz:'Ish vaqti',en:'Working hours',ru:'Часы работы'},
+    formName:{uz:'Ismingiz',en:'Your name',ru:'Ваше имя'},formMsg:{uz:'Xabar',en:'Message',ru:'Сообщение'},formSend:{uz:'Yuborish',en:'Send',ru:'Отправить'},formSent:{uz:'Xabaringiz yuborildi, rahmat!',en:'Your message has been sent, thank you!',ru:'Ваше сообщение отправлено, спасибо!'}},
+  footer:{about:{uz:'2010-yildan buyon zamonaviy ta’lim va raqamli sertifikatlash tizimi.',en:'Modern education and digital certification since 2010.',ru:'Современное образование и цифровая сертификация с 2010 года.'},
+    navTitle:{uz:'Sahifalar',en:'Pages',ru:'Разделы'},langTitle:{uz:'Til',en:'Language',ru:'Язык'},contactTitle:{uz:'Aloqa',en:'Contact',ru:'Контакты'},
+    tagline:{uz:'Bilim — eng ishonchli sertifikat',en:'Knowledge is the most trusted certificate',ru:'Знание — самый надёжный сертификат'}}
+};
+
+function t(path){
+  const parts = path.split('.');
+  let node = T;
+  for(const p of parts){ node = node[p]; if(!node) return path; }
+  return node[LANG] || node['uz'] || path;
+}
+
+/* ============ DATA ============ */
+const COURSES = [
+  {id:'c1', icon:'💻', level:{uz:'Boshlang‘ich',en:'Beginner',ru:'Начальный'}, duration:{uz:'6 oy',en:'6 months',ru:'6 месяцев'},
+    title:{uz:'Dasturlash asoslari (Python)',en:'Intro to Programming (Python)',ru:'Основы программирования (Python)'},
+    desc:{uz:'Python tilida algoritmik tafakkur va loyihalar asosida amaliy dasturlash.',en:'Algorithmic thinking and project-based programming in Python.',ru:'Алгоритмическое мышление и проектное программирование на Python.'}},
+  {id:'c2', icon:'🎨', level:{uz:'O‘rta',en:'Intermediate',ru:'Средний'}, duration:{uz:'4 oy',en:'4 months',ru:'4 месяца'},
+    title:{uz:'UI/UX dizayn',en:'UI/UX Design',ru:'UI/UX дизайн'},
+    desc:{uz:'Figma asosida foydalanuvchi interfeyslarini loyihalash va prototiplash.',en:'Designing and prototyping user interfaces with Figma.',ru:'Проектирование и прототипирование интерфейсов в Figma.'}},
+  {id:'c3', icon:'🌐', level:{uz:'O‘rta',en:'Intermediate',ru:'Средний'}, duration:{uz:'5 oy',en:'5 months',ru:'5 месяцев'},
+    title:{uz:'Веб-dasturlash (HTML/CSS/JS)',en:'Web Development (HTML/CSS/JS)',ru:'Веб-разработка (HTML/CSS/JS)'},
+    desc:{uz:'Zamonaviy va responsive veb-saytlar yaratishni o‘rganish.',en:'Learn to build modern, responsive websites.',ru:'Создание современных адаптивных веб-сайтов.'}},
+  {id:'c4', icon:'🗣️', level:{uz:'Barcha darajalar',en:'All levels',ru:'Все уровни'}, duration:{uz:'8 oy',en:'8 months',ru:'8 месяцев'},
+    title:{uz:'IELTS tayyorlov kursi',en:'IELTS Preparation',ru:'Подготовка к IELTS'},
+    desc:{uz:'Xalqaro imtihonga tayyorgarlik va nutq amaliyoti.',en:'International exam preparation and speaking practice.',ru:'Подготовка к международному экзамену и разговорная практика.'}},
+  {id:'c5', icon:'🤖', level:{uz:'Yuqori',en:'Advanced',ru:'Продвинутый'}, duration:{uz:'6 oy',en:'6 months',ru:'6 месяцев'},
+    title:{uz:'Sun’iy intellekt asoslari',en:'Foundations of AI',ru:'Основы искусственного интеллекта'},
+    desc:{uz:'Mashinaviy o‘qitish va sun’iy intellekt asoslari bilan tanishuv.',en:'An introduction to machine learning and AI fundamentals.',ru:'Введение в машинное обучение и основы ИИ.'}},
+  {id:'c6', icon:'📊', level:{uz:'O‘rta',en:'Intermediate',ru:'Средний'}, duration:{uz:'4 oy',en:'4 months',ru:'4 месяца'},
+    title:{uz:'Robototexnika klubi',en:'Robotics Club',ru:'Клуб робототехники'},
+    desc:{uz:'Arduino asosida robot yig‘ish va dasturlash amaliyoti.',en:'Hands-on robot building and programming with Arduino.',ru:'Сборка и программирование роботов на базе Arduino.'}}
+];
+
+const NEWS = [
+  {date:{uz:'12-avgust, 2026',en:'August 12, 2026',ru:'12 августа 2026'}, title:{uz:'Yangi o‘quv yili boshlandi',en:'New academic year begins',ru:'Начался новый учебный год'}, body:{uz:'2026–2027 o‘quv yili uchun barcha yo‘nalishlar bo‘yicha darslar boshlandi.',en:'Classes have started across all programs for the 2026–2027 academic year.',ru:'Начались занятия по всем направлениям на 2026–2027 учебный год.'}},
+  {date:{uz:'2-iyun, 2026',en:'June 2, 2026',ru:'2 июня 2026'}, title:{uz:'Bitiruv marosimi va sertifikatlar topshirildi',en:'Graduation ceremony and certificate handover',ru:'Церемония выпуска и вручение сертификатов'}, body:{uz:'150 dan ortiq bitiruvchiga raqamli, QR-kodli sertifikatlar topshirildi.',en:'Over 150 graduates received digital, QR-coded certificates.',ru:'Более 150 выпускников получили цифровые сертификаты с QR-кодом.'}},
+  {date:{uz:'20-may, 2026',en:'May 20, 2026',ru:'20 мая 2026'}, title:{uz:'Robototexnika musobaqasida g‘alaba',en:'Victory at the robotics competition',ru:'Победа на конкурсе робототехники'}, body:{uz:'Maktabimiz jamoasi respublika robototexnika musobaqasida 1-o‘rinni egalladi.',en:'Our team took first place in the national robotics competition.',ru:'Наша команда заняла первое место в республиканском конкурсе робототехники.'}}
+];
+
+const FAQ = [
+  {q:{uz:'Sertifikat qanday tekshiriladi?',en:'How is a certificate verified?',ru:'Как проверяется сертификат?'}, a:{uz:'“Sertifikat tekshirish” sahifasida sertifikat ID raqamini kiriting yoki QR-kodni kamerada skanerlang — natija darhol chiqadi.',en:'On the "Verify certificate" page, enter the certificate ID or scan the QR code with your camera — the result appears instantly.',ru:'На странице «Проверка сертификата» введите ID сертификата или отсканируйте QR-код камерой — результат появится мгновенно.'}},
+  {q:{uz:'Qabul qanday amalga oshiriladi?',en:'How does admission work?',ru:'Как проходит приём?'}, a:{uz:'“Qabul” sahifasidagi formani to‘ldiring, qabul bo‘limi 24 soat ichida siz bilan bog‘lanadi.',en:'Fill out the form on the "Admissions" page, and our office will contact you within 24 hours.',ru:'Заполните форму на странице «Приём», и приёмная комиссия свяжется с вами в течение 24 часов.'}},
+  {q:{uz:'Kurslar necha oy davom etadi?',en:'How long do courses last?',ru:'Сколько длятся курсы?'}, a:{uz:'Kursga qarab 4 oydan 8 oygacha, batafsil ma’lumot “Kurslar” sahifasida.',en:'Between 4 and 8 months depending on the course — see the "Courses" page for details.',ru:'От 4 до 8 месяцев в зависимости от курса, подробности на странице «Курсы».'}},
+  {q:{uz:'Sertifikat qalbaki bo‘lsa nima bo‘ladi?',en:'What if a certificate is fake?',ru:'Что если сертификат поддельный?'}, a:{uz:'Agar ID tizimda topilmasa, tizim “Sertifikat topilmadi” xabarini beradi — bu sertifikat haqiqiy emasligini bildiradi.',en:'If the ID is not found in the system, it shows "Certificate not found" — meaning it is not authentic.',ru:'Если ID не найден в системе, появится «Сертификат не найден» — это означает, что он не подлинный.'}}
+];
+
+const GALLERY = [
+  {colors:['#1E3A63','#C9A227'], caption:{uz:'Bosh bino va hovli',en:'Main building & courtyard',ru:'Главное здание и двор'}},
+  {colors:['#0A1830','#E7C767'], caption:{uz:'Kompyuter sinfi',en:'Computer lab',ru:'Компьютерный класс'}},
+  {colors:['#2E7D4F','#F5F4EF'], caption:{uz:'Sport zali',en:'Sports hall',ru:'Спортивный зал'}},
+  {colors:['#B3402A','#E7C767'], caption:{uz:'Kutubxona',en:'Library',ru:'Библиотека'}},
+  {colors:['#132A4C','#C9A227'], caption:{uz:'Bitiruv marosimi',en:'Graduation day',ru:'День выпуска'}},
+  {colors:['#1E3A63','#2E7D4F'], caption:{uz:'Robototexnika mashg‘uloti',en:'Robotics workshop',ru:'Занятие по робототехнике'}}
+];
+
+/* ============ SEAL SVG ============ */
+function sealSVG(){
+  return `<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="150" cy="150" r="140" fill="none" stroke="#E7C767" stroke-width="2" stroke-dasharray="2 6"/>
+    <circle cx="150" cy="150" r="118" fill="none" stroke="#E7C767" stroke-width="1.5"/>
+    <circle cx="150" cy="150" r="90" fill="#0A1830" stroke="#C9A227" stroke-width="3"/>
+    <text x="150" y="130" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#E7C767" letter-spacing="3">STANFORD</text>
+    <text x="150" y="170" text-anchor="middle" font-family="Fraunces, serif" font-size="46" fill="#fff" font-weight="700">S</text>
+    <text x="150" y="196" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#E7C767" letter-spacing="2">EST. 2010 · VERIFIED</text>
+    ${Array.from({length:36}).map((_,i)=>{const a=i*10*Math.PI/180;const x1=150+128*Math.cos(a),y1=150+128*Math.sin(a),x2=150+138*Math.cos(a),y2=150+138*Math.sin(a);return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#E7C767" stroke-width="1.5"/>`}).join('')}
+  </svg>`;
+}
+function galleryThumb(c1,c2){
+  return `<svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;height:100%;">
+    <defs><linearGradient id="g${c1.replace('#','')}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+    <rect width="300" height="220" fill="url(#g${c1.replace('#','')})"/>
+    <circle cx="250" cy="40" r="60" fill="rgba(255,255,255,.08)"/>
+    <circle cx="40" cy="190" r="80" fill="rgba(255,255,255,.06)"/>
+  </svg>`;
+}
+
+/* ============ STORAGE HELPERS ============ */
+async function storeGet(key, shared){ try{ const r = await window.storage.get(key, shared); return r ? r.value : null; }catch(e){ return null; } }
+async function storeSet(key, value, shared){ try{ return await window.storage.set(key, value, shared); }catch(e){ return null; } }
+async function storeList(prefix, shared){ try{ const r = await window.storage.list(prefix, shared); return r ? r.keys : []; }catch(e){ return []; } }
+async function storeDelete(key, shared){ try{ return await window.storage.delete(key, shared); }catch(e){ return null; } }
+
+function genCertId(){
+  const n = Math.floor(10000 + Math.random()*89999);
+  return `STF-${new Date().getFullYear()}-${n}`;
+}
+function genRefNum(){
+  return 'ADM-' + Math.floor(100000 + Math.random()*899999);
+}
+
+/* ============ RENDER: PAGES ============ */
+function renderHome(){
+  return `
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">◆ ${t('hero.eyebrow')}</div>
+        <h1>${t('hero.title1')}<em>${t('hero.title2')}</em></h1>
+        <p class="lead">${t('hero.lead')}</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#verify" data-nav="verify">${t('hero.cta1')}</a>
+          <a class="btn btn-outline" href="#admissions" data-nav="admissions">${t('hero.cta2')}</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>${t('hero.stat1n')}</b><span>${t('hero.stat1l')}</span></div>
+          <div><b>${t('hero.stat2n')}</b><span>${t('hero.stat2l')}</span></div>
+          <div><b>${t('hero.stat3n')}</b><span>${t('hero.stat3l')}</span></div>
+        </div>
+      </div>
+      <div class="hero-seal-wrap">${sealSVG()}</div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">${t('about.kicker')}</div>
+        <h2>${t('about.title')}</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card"><div class="icon-badge">🌍</div><h3 style="font-size:1.05rem;">${t('about.v1t')}</h3><p>${t('about.v1d')}</p></div>
+        <div class="card"><div class="icon-badge">🎓</div><h3 style="font-size:1.05rem;">${t('about.v2t')}</h3><p>${t('about.v2d')}</p></div>
+        <div class="card"><div class="icon-badge">🔲</div><h3 style="font-size:1.05rem;">${t('about.v3t')}</h3><p>${t('about.v3d')}</p></div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function renderAbout(){
+  return `
+  <section class="block">
+    <div class="container about-wrap">
+      <div>
+        <div class="kicker" style="font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;">${t('about.kicker')}</div>
+        <h2>${t('about.title')}</h2>
+        <p>${t('about.body')}</p>
+      </div>
+      <div>
+        <div class="value-row"><div class="value-num">01</div><div><h3 style="font-size:1rem;">${t('about.v1t')}</h3><p>${t('about.v1d')}</p></div></div>
+        <div class="value-row"><div class="value-num">02</div><div><h3 style="font-size:1rem;">${t('about.v2t')}</h3><p>${t('about.v2d')}</p></div></div>
+        <div class="value-row"><div class="value-num">03</div><div><h3 style="font-size:1rem;">${t('about.v3t')}</h3><p>${t('about.v3d')}</p></div></div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function renderCourses(){
+  const cards = COURSES.map(c=>`
+    <div class="card course-card">
+      <div class="icon-badge">${c.icon}</div>
+      <div class="meta"><span class="tag">${c.level[LANG]}</span><span class="tag">${c.duration[LANG]} ${t('courses.duration')}</span></div>
+      <h3 style="font-size:1.08rem;">${c.title[LANG]}</h3>
+      <p>${c.desc[LANG]}</p>
+    </div>`).join('');
+  return `
+  <section class="block alt">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">${t('courses.kicker')}</div>
+        <h2>${t('courses.title')}</h2>
+        <p>${t('courses.desc')}</p>
+      </div>
+      <div class="grid-3">${cards}</div>
+    </div>
+  </section>`;
+}
+
+function renderAdmissions(){
+  return `
+  <section class="block">
+    <div class="container" style="max-width:760px;">
+      <div class="section-head">
+        <div class="kicker">${t('admissions.kicker')}</div>
+        <h2>${t('admissions.title')}</h2>
+        <p>${t('admissions.desc')}</p>
+      </div>
+      <div class="form-card">
+        <form id="admissionForm">
+          <div class="form-row">
+            <div><label>${t('admissions.name')}</label><input required name="studentName" type="text"></div>
+            <div><label>${t('admissions.parent')}</label><input required name="parentName" type="text"></div>
+          </div>
+          <div class="form-row">
+            <div><label>${t('admissions.phone')}</label><input required name="phone" type="tel" placeholder="+998 __ ___ __ __"></div>
+            <div><label>${t('admissions.grade')}</label>
+              <select name="program">
+                ${COURSES.map(c=>`<option value="${c.title[LANG]}">${c.title[LANG]}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <label>${t('admissions.message')}</label>
+          <textarea name="message"></textarea>
+          <button class="btn btn-ink" style="margin-top:20px;" type="submit">${t('admissions.submit')}</button>
+        </form>
+        <div id="admissionSuccess"></div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function renderVerify(){
+  return `
+  <section class="block alt">
+    <div class="container verify-wrap">
+      <div class="section-head">
+        <div class="kicker">${t('verify.kicker')}</div>
+        <h2>${t('verify.title')}</h2>
+        <p>${t('verify.desc')}</p>
+      </div>
+      <div class="verify-input-row">
+        <input id="certIdInput" type="text" placeholder="${t('verify.placeholder')}">
+        <button class="btn btn-ink" id="verifyBtn">${t('verify.btn')}</button>
+      </div>
+      <div class="scan-box">
+        <button class="btn btn-outline" id="scanBtn" style="border-color:var(--line);color:var(--ink);">${t('verify.scanBtn')}</button>
+        <p id="scanStatus" style="margin-top:10px;font-size:.86rem;"></p>
+        <video id="video-preview" playsinline></video>
+        <canvas id="qr-canvas" class="hidden"></canvas>
+      </div>
+      <div id="verifyResult"></div>
+    </div>
+  </section>`;
+}
+
+function renderNews(){
+  const cards = NEWS.map(n=>`
+    <div class="card news-card">
+      <div class="date">${n.date[LANG]}</div>
+      <h3 style="font-size:1.05rem;margin-top:8px;">${n.title[LANG]}</h3>
+      <p>${n.body[LANG]}</p>
+    </div>`).join('');
+  return `
+  <section class="block">
+    <div class="container">
+      <div class="section-head"><div class="kicker">${t('news.kicker')}</div><h2>${t('news.title')}</h2></div>
+      <div class="grid-3">${cards}</div>
+    </div>
+  </section>`;
+}
+
+function renderGallery(){
+  const items = GALLERY.map(g=>`
+    <div class="gallery-item">
+      <div class="thumb">${galleryThumb(g.colors[0], g.colors[1])}</div>
+      <div class="cap">${g.caption[LANG]}</div>
+    </div>`).join('');
+  return `
+  <section class="block alt">
+    <div class="container">
+      <div class="section-head"><div class="kicker">${t('gallery.kicker')}</div><h2>${t('gallery.title')}</h2></div>
+      <div class="grid-3">${items}</div>
+    </div>
+  </section>`;
+}
+
+function renderFaq(){
+  const items = FAQ.map((f,i)=>`
+    <div class="faq-item" data-i="${i}">
+      <div class="faq-q">${f.q[LANG]}<span class="faq-plus">+</span></div>
+      <div class="faq-a"><p>${f.a[LANG]}</p></div>
+    </div>`).join('');
+  return `
+  <section class="block">
+    <div class="container" style="max-width:720px;">
+      <div class="section-head"><div class="kicker">${t('faq.kicker')}</div><h2>${t('faq.title')}</h2></div>
+      <div id="faqList">${items}</div>
+    </div>
+  </section>`;
+}
+
+function renderContact(){
+  return `
+  <section class="block alt">
+    <div class="container">
+      <div class="section-head"><div class="kicker">${t('contact.kicker')}</div><h2>${t('contact.title')}</h2></div>
+      <div class="contact-grid">
+        <div>
+          <div class="contact-row"><div class="icon-badge">📍</div><div><b>${t('contact.addr')}</b><p>Toshkent sh., Yunusobod tumani, Amir Temur ko‘chasi 45</p></div></div>
+          <div class="contact-row"><div class="icon-badge">📞</div><div><b>${t('contact.phone')}</b><p>+998 71 200 10 10</p></div></div>
+          <div class="contact-row"><div class="icon-badge">✉️</div><div><b>${t('contact.mail')}</b><p>info@stanford.uz</p></div></div>
+          <div class="contact-row"><div class="icon-badge">🕘</div><div><b>${t('contact.hours')}</b><p>Dush–Shan, 08:00–18:00</p></div></div>
+        </div>
+        <div class="form-card">
+          <form id="contactForm">
+            <label>${t('contact.formName')}</label><input required type="text" name="name">
+            <label>${t('contact.formMsg')}</label><textarea required name="message"></textarea>
+            <button class="btn btn-ink" style="margin-top:16px;" type="submit">${t('contact.formSend')}</button>
+          </form>
+          <div id="contactSuccess"></div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ============ ADMIN ============ */
+let adminLoggedIn = false;
+let adminTab = 'issue';
+
+function renderAdmin(){
+  if(!adminLoggedIn){
+    return `
+    <section class="block">
+      <div class="container admin-login">
+        <div class="section-head"><div class="kicker">${t('admin.kicker')}</div><h2>${t('admin.title')}</h2></div>
+        <div class="demo-note">${t('admin.demoNote')}</div>
+        <div class="form-card">
+          <form id="adminLoginForm">
+            <label>${t('admin.user')}</label><input required id="adminUser" type="text" autocomplete="username">
+            <label>${t('admin.pass')}</label><input required id="adminPass" type="password" autocomplete="current-password">
+            <button class="btn btn-ink" style="margin-top:18px;width:100%;" type="submit">${t('admin.loginBtn')}</button>
+          </form>
+          <div id="adminLoginErr"></div>
+        </div>
+      </div>
+    </section>`;
+  }
+  return `
+  <section class="block">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:10px;">
+        <div><div class="kicker" style="font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;">${t('admin.kicker')}</div><h2 style="margin:0;">${t('admin.title')}</h2></div>
+        <button class="small-btn" id="adminLogoutBtn">${t('admin.logout')}</button>
+      </div>
+      <div class="admin-tabs">
+        <button data-tab="issue" class="${adminTab==='issue'?'active':''}">${t('admin.tabIssue')}</button>
+        <button data-tab="list" class="${adminTab==='list'?'active':''}">${t('admin.tabList')}</button>
+        <button data-tab="admissions" class="${adminTab==='admissions'?'active':''}">${t('admin.tabAdmissions')}</button>
+      </div>
+      <div id="adminTabContent"></div>
+    </div>
+  </section>`;
+}
+
+function adminIssuePanel(){
+  return `
+  <div class="cert-issue-panel">
+    <div class="form-card">
+      <form id="issueForm">
+        <label>${t('admin.studentName')}</label><input required id="issueName" type="text">
+        <label>${t('admin.course')}</label>
+        <select id="issueCourse">${COURSES.map(c=>`<option value="${c.title[LANG]}">${c.title[LANG]}</option>`).join('')}</select>
+        <div class="form-row">
+          <div><label>${t('admin.issueDate')}</label><input id="issueDate" type="date"></div>
+          <div><label>${t('admin.grade')}</label><input id="issueGrade" type="text" placeholder="A / 95%"></div>
+        </div>
+        <button class="btn btn-gold" style="margin-top:18px;" type="submit">${t('admin.issueBtn')}</button>
+        <p style="margin-top:10px;font-size:.8rem;">${t('admin.qrHint')}</p>
+      </form>
+      <div id="issueSuccess"></div>
+    </div>
+    <div class="qr-preview" id="qrPreviewBox">
+      <p style="font-size:.82rem;">—</p>
+    </div>
+  </div>`;
+}
+
+async function adminListPanel(){
+  const keys = await storeList('cert:', true);
+  if(!keys || keys.length===0) return `<p>${t('admin.empty')}</p>`;
+  let rows = '';
+  for(const k of keys){
+    const raw = await storeGet(k, true);
+    if(!raw) continue;
+    const c = JSON.parse(raw);
+    rows += `<tr>
+      <td style="font-family:var(--mono);">${c.id}</td>
+      <td>${c.name}</td>
+      <td>${c.course}</td>
+      <td>${c.date}</td>
+      <td><span class="status-pill ${c.revoked?'revoked':'active'}">${c.revoked ? t('admin.revoke') : '✓'}</span></td>
+      <td><button class="small-btn ${c.revoked?'':'danger'}" data-toggle="${c.id}">${c.revoked ? t('admin.restore') : t('admin.revoke')}</button></td>
+    </tr>`;
+  }
+  return `<div style="overflow-x:auto;"><table class="admin-table">
+    <thead><tr><th>${t('admin.thId')}</th><th>${t('admin.thName')}</th><th>${t('admin.thCourse')}</th><th>${t('admin.thDate')}</th><th>${t('admin.thStatus')}</th><th>${t('admin.thAction')}</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+}
+
+async function adminAdmissionsPanel(){
+  const keys = await storeList('admission:', true);
+  if(!keys || keys.length===0) return `<p>${t('admin.empty')}</p>`;
+  let rows = '';
+  const sorted = keys.slice().sort().reverse();
+  for(const k of sorted){
+    const raw = await storeGet(k, true);
+    if(!raw) continue;
+    const a = JSON.parse(raw);
+    rows += `<tr>
+      <td>${a.studentName}</td><td>${a.phone}</td><td>${a.program}</td><td>${a.message||'—'}</td><td style="font-family:var(--mono);font-size:.76rem;">${a.date}</td>
+    </tr>`;
+  }
+  return `<div style="overflow-x:auto;"><table class="admin-table">
+    <thead><tr><th>${t('admin.aName')}</th><th>${t('admin.aPhone')}</th><th>${t('admin.aGrade')}</th><th>${t('admin.aMsg')}</th><th>${t('admin.aDate')}</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+}
+
+/* ============ ROUTER ============ */
+const PAGES = {home:renderHome, about:renderAbout, courses:renderCourses, admissions:renderAdmissions, verify:renderVerify, news:renderNews, gallery:renderGallery, faq:renderFaq, contact:renderContact, admin:renderAdmin};
+
+function currentRoute(){
+  const h = location.hash.replace('#','');
+  return PAGES[h] ? h : 'home';
+}
+
+async function navigate(){
+  const route = currentRoute();
+  document.querySelectorAll('[data-nav]').forEach(el=>el.classList.toggle('active', el.getAttribute('data-nav')===route));
+  document.getElementById('navLinks').classList.remove('open');
+  const app = document.getElementById('app');
+  app.innerHTML = PAGES[route]();
+  window.scrollTo({top:0, behavior:'instant'});
+  attachPageHandlers(route);
+  if(route === 'admin' && adminLoggedIn){
+    await renderAdminTab();
+  }
+}
+
+/* ============ LABELS (nav text + footer) ============ */
+function applyStaticLabels(){
+  document.querySelectorAll('#navLinks a[data-nav], header a.brand ~ *').forEach(()=>{});
+  const navMap = {home:'nav.home',about:'nav.about',courses:'nav.courses',admissions:'nav.admissions',verify:'nav.verify',news:'nav.news',gallery:'nav.gallery',faq:'nav.faq',contact:'nav.contact',admin:'nav.admin'};
+  document.querySelectorAll('#navLinks a[data-nav]').forEach(a=>{
+    const key = navMap[a.getAttribute('data-nav')];
+    if(key) a.textContent = t(key);
+  });
+  document.querySelectorAll('footer a[data-nav]').forEach(a=>{
+    const key = navMap[a.getAttribute('data-nav')];
+    if(key) a.textContent = t(key);
+  });
+  document.getElementById('footerAbout').textContent = t('footer.about');
+  document.getElementById('footerNavTitle').textContent = t('footer.navTitle');
+  document.getElementById('footerLangTitle').textContent = t('footer.langTitle');
+  document.getElementById('footerContactTitle').textContent = t('footer.contactTitle');
+  document.getElementById('footerTagline').textContent = t('footer.tagline');
+  document.querySelectorAll('.lang-switch button, footer a[data-lang]').forEach(b=>{
+    b.classList.toggle('active', b.getAttribute('data-lang')===LANG && b.tagName==='BUTTON');
+  });
+}
+
+/* ============ EVENT HANDLERS PER PAGE ============ */
+function attachPageHandlers(route){
+  if(route === 'admissions'){
+    const form = document.getElementById('admissionForm');
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const fd = new FormData(form);
+      const ref = genRefNum();
+      const record = {
+        studentName: fd.get('studentName'), parentName: fd.get('parentName'),
+        phone: fd.get('phone'), program: fd.get('program'), message: fd.get('message'),
+        date: new Date().toISOString().slice(0,10), ref
+      };
+      await storeSet('admission:'+ref, JSON.stringify(record), true);
+      document.getElementById('admissionSuccess').innerHTML = `<div class="success-box">${t('admissions.success')} <b>${ref}</b></div>`;
+      form.reset();
+    });
+  }
+  if(route === 'contact'){
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      document.getElementById('contactSuccess').innerHTML = `<div class="success-box">${t('contact.formSent')}</div>`;
+      form.reset();
+    });
+  }
+  if(route === 'faq'){
+    document.querySelectorAll('.faq-item').forEach(item=>{
+      item.querySelector('.faq-q').addEventListener('click', ()=>{
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+        if(!wasOpen) item.classList.add('open');
+      });
+    });
+  }
+  if(route === 'verify'){
+    setupVerifyPage();
+  }
+  if(route === 'admin'){
+    if(!adminLoggedIn){
+      const form = document.getElementById('adminLoginForm');
+      form.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const u = document.getElementById('adminUser').value.trim();
+        const p = document.getElementById('adminPass').value.trim();
+        if(u === 'admin' && p === 'stanford2026'){
+          adminLoggedIn = true;
+          navigate();
+        } else {
+          document.getElementById('adminLoginErr').innerHTML = `<div class="success-box" style="background:var(--red-bg);border-color:#efc4b6;color:var(--red);">${t('admin.loginErr')}</div>`;
+        }
+      });
+    } else {
+      document.getElementById('adminLogoutBtn').addEventListener('click', ()=>{
+        adminLoggedIn = false; navigate();
+      });
+      document.querySelectorAll('.admin-tabs button').forEach(b=>{
+        b.addEventListener('click', async ()=>{
+          adminTab = b.getAttribute('data-tab');
+          navigate();
+        });
+      });
+    }
+  }
+}
+
+function attachToggleHandlers(box){
+  box.querySelectorAll('[data-toggle]').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const id = btn.getAttribute('data-toggle');
+      const raw = await storeGet('cert:'+id, true);
+      if(!raw) return;
+      const c = JSON.parse(raw);
+      c.revoked = !c.revoked;
+      await storeSet('cert:'+id, JSON.stringify(c), true);
+      box.innerHTML = await adminListPanel();
+      attachToggleHandlers(box);
+    });
+  });
+}
+
+async function renderAdminTab(){
+  const box = document.getElementById('adminTabContent');
+  if(!box) return;
+  if(adminTab === 'issue'){
+    box.innerHTML = adminIssuePanel();
+    document.getElementById('issueForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('issueName').value.trim();
+      const course = document.getElementById('issueCourse').value;
+      const date = document.getElementById('issueDate').value || new Date().toISOString().slice(0,10);
+      const grade = document.getElementById('issueGrade').value || '—';
+      const id = genCertId();
+      const record = {id, name, course, date, grade, revoked:false};
+      await storeSet('cert:'+id, JSON.stringify(record), true);
+      document.getElementById('issueSuccess').innerHTML = `<div class="success-box">${t('admin.issuedMsg')} <span style="font-family:var(--mono);">${id}</span></div>`;
+      const qrBox = document.getElementById('qrPreviewBox');
+      qrBox.innerHTML = `<div id="qrTarget"></div><p style="font-family:var(--mono);font-size:.8rem;margin-top:10px;">${id}</p>`;
+      new QRCode(document.getElementById('qrTarget'), {text: `STANFORD-VERIFY:${id}`, width:180, height:180, colorDark:'#132A4C', colorLight:'#ffffff'});
+      document.getElementById('issueForm').reset();
+    });
+  } else if(adminTab === 'list'){
+    box.innerHTML = await adminListPanel();
+    attachToggleHandlers(box);
+  } else if(adminTab === 'admissions'){
+    box.innerHTML = await adminAdmissionsPanel();
+  }
+}
+
+/* ============ VERIFY PAGE LOGIC ============ */
+let scanning = false;
+let scanStream = null;
+
+function setupVerifyPage(){
+  const params = new URLSearchParams(location.hash.includes('?') ? location.hash.split('?')[1] : '');
+  const presetId = params.get('id');
+  if(presetId){ document.getElementById('certIdInput').value = presetId; }
+
+  document.getElementById('verifyBtn').addEventListener('click', ()=> doVerify());
+  document.getElementById('certIdInput').addEventListener('keydown', (e)=>{ if(e.key==='Enter') doVerify(); });
+  document.getElementById('scanBtn').addEventListener('click', toggleScan);
+
+  if(presetId) doVerify();
+}
+
+async function doVerify(){
+  const input = document.getElementById('certIdInput');
+  const id = input.value.trim();
+  const resultBox = document.getElementById('verifyResult');
+  if(!id){
+    resultBox.innerHTML = `<div class="result-card invalid"><div class="result-badge invalid">!</div><p style="margin:0;">${t('verify.emptyErr')}</p></div>`;
+    return;
+  }
+  const raw = await storeGet('cert:'+id, true);
+  if(!raw){
+    resultBox.innerHTML = `<div class="result-card invalid"><div class="result-badge invalid">${t('verify.invalidTitle')}</div>
+      <div class="cert-detail-row"><span>${t('verify.fId')}</span><b>${id}</b></div></div>`;
+    return;
+  }
+  const c = JSON.parse(raw);
+  if(c.revoked){
+    resultBox.innerHTML = `<div class="result-card revoked"><div class="result-badge revoked">${t('verify.revokedTitle')}</div>
+      <div class="cert-detail-row"><span>${t('verify.fId')}</span><b>${c.id}</b></div>
+      <div class="cert-detail-row"><span>${t('verify.fName')}</span><b>${c.name}</b></div>
+      <div class="cert-detail-row"><span>${t('verify.fCourse')}</span><b>${c.course}</b></div></div>`;
+    return;
+  }
+  resultBox.innerHTML = `<div class="result-card valid"><div class="result-badge valid">${t('verify.validTitle')}</div>
+    <div class="cert-detail-row"><span>${t('verify.fId')}</span><b>${c.id}</b></div>
+    <div class="cert-detail-row"><span>${t('verify.fName')}</span><b>${c.name}</b></div>
+    <div class="cert-detail-row"><span>${t('verify.fCourse')}</span><b>${c.course}</b></div>
+    <div class="cert-detail-row"><span>${t('verify.fDate')}</span><b>${c.date}</b></div>
+    <div class="cert-detail-row" style="border-bottom:none;"><span>${t('verify.fGrade')}</span><b>${c.grade}</b></div></div>`;
+}
+
+async function toggleScan(){
+  const video = document.getElementById('video-preview');
+  const statusEl = document.getElementById('scanStatus');
+  const btn = document.getElementById('scanBtn');
+  if(scanning){
+    stopScan();
+    return;
+  }
+  try{
+    scanStream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+    video.srcObject = scanStream;
+    video.style.display = 'block';
+    await video.play();
+    scanning = true;
+    btn.textContent = t('verify.scanStop');
+    statusEl.textContent = t('verify.scanning');
+    requestAnimationFrame(scanFrame);
+  }catch(err){
+    statusEl.textContent = (LANG==='uz' ? 'Kameraga ruxsat berilmadi yoki topilmadi.' : LANG==='ru' ? 'Нет доступа к камере.' : 'Camera access denied or unavailable.');
+  }
+}
+
+function stopScan(){
+  scanning = false;
+  const video = document.getElementById('video-preview');
+  const btn = document.getElementById('scanBtn');
+  const statusEl = document.getElementById('scanStatus');
+  if(scanStream){ scanStream.getTracks().forEach(tr=>tr.stop()); scanStream=null; }
+  if(video){ video.style.display='none'; }
+  if(btn) btn.textContent = t('verify.scanBtn');
+  if(statusEl) statusEl.textContent = '';
+}
+
+function scanFrame(){
+  if(!scanning) return;
+  const video = document.getElementById('video-preview');
+  const canvas = document.getElementById('qr-canvas');
+  if(video && video.readyState === video.HAVE_ENOUGH_DATA && canvas){
+    canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const code = jsQR(imageData.data, imageData.width, imageData.height);
+    if(code && code.data){
+      let text = code.data;
+      let id = text.startsWith('STANFORD-VERIFY:') ? text.split(':')[1] : text;
+      document.getElementById('certIdInput').value = id;
+      stopScan();
+      doVerify();
+      return;
+    }
+  }
+  requestAnimationFrame(scanFrame);
+}
+
+/* ============ GLOBAL NAV / LANG WIRING ============ */
+document.addEventListener('click', (e)=>{
+  const navEl = e.target.closest('[data-nav]');
+  if(navEl){
+    e.preventDefault();
+    location.hash = navEl.getAttribute('data-nav');
+  }
+  const langEl = e.target.closest('[data-lang]');
+  if(langEl){
+    e.preventDefault();
+    LANG = langEl.getAttribute('data-lang');
+    document.documentElement.lang = LANG;
+    applyStaticLabels();
+    navigate();
+  }
+});
+
+document.getElementById('hamburgerBtn').addEventListener('click', ()=>{
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+window.addEventListener('hashchange', navigate);
+
+applyStaticLabels();
+navigate();
+</script>
+</body>
+</html>
